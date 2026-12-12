@@ -79,7 +79,7 @@ function Booking() {
     try {
       // Step 1: Save customer details
       const customerResponse = await axios.post(
-        "http://localhost:8080/api/customers/find-or-create",
+        `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/customers/find-or-create`,
         customer,
       );
 
@@ -87,7 +87,7 @@ function Booking() {
 
       // Step 2: Create booking
       const bookingResponse = await axios.post(
-        "http://localhost:8080/api/bookings",
+        `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/bookings`,
         {
           customerId: customerId,
           carId: car.id,
